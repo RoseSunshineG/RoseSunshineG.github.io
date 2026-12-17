@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ca"><head><meta charset="utf-8">
+<title>Entrenador de català C1</title>
+<meta name="claude:search" content="Entrenador interactiu per preparar el certificat C1 (nivell C) de català. Blocs de pronoms, verbs, concordança, accents, vocals àtones, discurs indirecte, connectors, puntuació, registre, ortografia, lèxic i frases fetes amb correcció immediata, un simulacre de 20 preguntes i tasques d'escriptura i oral amb temporitzador. Quiz de català, test nivell C, pràctica d'examen. Fons groc amb una gran ela geminada.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17150f);--ink:light-dark(#1b1813,#f6f0e0);--sun:light-dark(#ffd02e,#e0ae0c);--on:#1b1813;--red:light-dark(#c8102e,#ff7a85);--soft:light-dark(#fff3c4,#2c2716);--ok:light-dark(#14713d,#6fd698);--line:light-dark(#1b181333,#f6f0e044)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+main,.in{max-width:860px;margin:auto;padding-inline:18px}
+h1,h2,h3,p{margin:0}h2{font-size:26px;line-height:1.15;font-weight:800}h3{font-size:18px}
+button{font:600 16px/1.3 inherit;font-family:inherit;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:9px 16px;cursor:pointer}
+button.go{background:var(--ink);color:var(--bg)}button:disabled{opacity:1;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}a{color:inherit}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sun);color:var(--on);position:relative;overflow:hidden}
+header .in{padding-block:26px 22px;position:relative}
+header h1{font-size:clamp(32px,7vw,50px);line-height:1.05;font-weight:800;max-width:9em}
+header p{max-width:25em;margin-top:10px}
+.gem{position:absolute;right:-12px;top:-70px;font-size:300px;line-height:1;font-weight:800;color:#c8102e;opacity:.95;letter-spacing:-.04em}
+@media(max-width:640px){.gem{font-size:170px;top:-34px;right:-6px}header h1{max-width:6em}header p{max-width:15em}}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding-block:16px}
+nav{align-items:center}nav label{font-weight:600}select{flex:1 1 220px;min-height:48px;font:600 17px "Work Sans",system-ui,sans-serif;padding:8px 12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+</style>
+<header><span class="gem" aria-hidden="true">l·l</span><div class="in"><h1>Entrenador de català C1</h1><p>Tria un bloc, respon i llegeix el perquè de cada resposta.</p></div></header>
+<main><nav id="nav" aria-label="Blocs"></nav>
+<style>
+#quiz{background:var(--soft);border-radius:12px;padding:20px 18px;margin-bottom:26px}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.bar{height:8px;background:var(--line);border-radius:4px;margin:12px 0 20px}.bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+.q{font-size:21px;line-height:1.4;font-weight:600;margin:6px 0 16px}
+.ops{display:grid;gap:10px}.ops button{text-align:left;background:var(--bg);font-weight:400;border-color:var(--line)}
+.ops button.sel{border-color:var(--ink);font-weight:600}
+.ops button.ok{border-color:var(--ok);color:var(--ok);font-weight:600}.ops button.ko{border-color:var(--red);color:var(--red)}
+.why{margin:16px 0}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.big{font-size:56px;font-weight:800;line-height:1.1}.miss{padding:12px 0;border-top:1px solid var(--line)}
+</style>
+<section id="quiz" aria-live="polite"></section>
+<style>
+.task{margin-bottom:34px}.src{display:grid;gap:10px;margin:14px 0}.src p{background:var(--soft);padding:12px 14px;border-radius:8px;font-size:16px}
+textarea{width:100%;min-height:260px;font:17px/1.6 "Work Sans",system-ui,sans-serif;padding:14px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:12px}
+.clock{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}.meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+footer{background:var(--sun);color:var(--on);padding-block:24px}footer li{margin:6px 0}footer ul{padding-left:20px;margin:8px 0}
+</style>
+<div id="write" hidden></div><div id="oral" hidden></div>
+</main>
+<footer><div class="in"><h2>Com és l'examen</h2>
+<ul><li>Lectura i escriptura: 50 %, 2 h 15 min. Cal un mínim de 31,5 punts.</li><li>Ús de la llengua: 20 %, 45 min.</li><li>Comprensió i expressió oral: 30 %.</li><li>Per aprovar: 65 punts de 100. Data prevista: 8 de maig de 2027.</li></ul>
+<p>Exercicis originals de pràctica, no oficials. <a href="https://llengua.gencat.cat/ca/serveis/acreditacio_coneixements/certificats_de_catala/certificats_estructura_i_descripcio_proves/certificat_de_nivell_de_suficiencia_de_catala_c/#prova-de-mostra">Obre la prova de mostra de la Generalitat</a>. Per a la teoria, <a href="https://www.parla.cat">cursos gratuïts de Parla.cat</a>.</p></div></footer>
+<script>{
+// a: la primera opció és la correcta (a "dues", les dues primeres)
+const B=[
+{id:'pron',n:'Pronoms i relatius',i:'Tria la forma adequada en registre formal.',q:[
+['La reunió ___ vam parlar del pressupost va durar dues hores.',['en què','que','on que'],'Darrere de preposició, el relatiu és tònic i porta accent: en què (o en la qual).'],
+['Han aprovat una norma ___ és reduir els tràmits.',["l'objectiu de la qual","que el seu objectiu","quin objectiu"],"El «cuyo» castellà es fa amb nom + del qual / de la qual. «Que el seu» és col·loquial."],
+['Van arribar tard, ___ va obligar a ajornar l\'acte.',['la qual cosa','el que','lo qual'],'Quan el relatiu recull tota la frase anterior, usem la qual cosa o cosa que.'],
+['Els informes? A la directora, ___ enviaré avui.',['els hi',"li els","se'ls"],'els (els informes) + li (a ella) = els hi. «Se\'ls» és calc del castellà.'],
+['—Voleu llibres de consulta? —Sí, ___ dos, si us plau.',['doneu-nos-en','doneu-nos',"doneu-ne's"],'Amb un quantitatiu (dos) cal el pronom en, i va darrere de nos.'],
+['Llegeix la proposta i digue\'m què ___.',['en penses','hi penses','la penses'],'Opinar sobre una cosa: què en penses (= què penses d\'allò).'],
+['Que el termini s\'ha ampliat, ja ___ sabíem.',['ho','el','hi'],'Una oració sencera o un neutre se substitueixen per ho.'],
+['A les reunions del consell, ___ assisteixen tots els caps de servei.',['hi','en','les'],'assistir a → hi.'],
+['La persona ___ t\'has d\'adreçar és la secretària.',['a qui','que','la qual'],'adreçar-se a algú: la preposició es conserva. Per a persones, a qui o a la qual.'],
+['Si tens calor amb la jaqueta, ___.',['treu-te-la',"treu-la't","treu-te'n"],'Ordre: primer el reflexiu (te) i després el complement directe (la).']]},
+{id:'morf',n:'Morfosintaxi',i:'Tria la forma adequada en registre formal.',q:[
+['Estem interessats ___ col·laborar amb l\'entitat.',['a','en','per'],'Davant d\'infinitiu, en i amb canvien a a o de en registre formal. Però: interessats en el projecte.'],
+['M\'he oblidat ___ la reunió s\'havia ajornat.',['que','de que','de què'],'La preposició àtona cau davant de la conjunció que.'],
+['Confio ___ resoldran l\'expedient aviat.',['que','en que','en què'],'confiar en, però davant de la conjunció que la preposició cau.'],
+['La regidora va saludar ___ veïns.',['els','als','a els'],'El complement directe de persona va, en general, sense preposició.'],
+['Si ___ més temps, hauríem revisat l\'informe.',['haguéssim tingut','hauríem tingut','haguem tingut'],'Condició irreal passada: si + plusquamperfet de subjuntiu.'],
+['No crec que ell ___ venir demà.',['pugui','pot','pogui'],'No creure que + subjuntiu. El present de subjuntiu de poder és pugui.'],
+['Cal que vostès ___ el formulari.',['omplin','omplen','ompleixin'],'Cal que + subjuntiu. Omplir és pur (sense -eix-): que omplin.'],
+['Ja he ___ totes les preguntes.',['respost','respongut','respòs'],'El participi de respondre és respost.'],
+['Treballo aquí ___ dos anys.',['des de fa','des de','fa des de'],'Durada fins ara: des de fa + temps. Des de + un punt concret: des del 2024.'],
+['___ presentar la documentació abans del dia 15.',["S'ha de",'Hi ha que','Té que'],'L\'obligació s\'expressa amb haver de o caldre.']]},
+{id:'orto',n:'Ortografia',i:'Tria la forma ben escrita.',q:[
+['És un projecte molt ___.',['interessant','interesant','interessànt'],'Essa sorda entre vocals: ss. És aguda acabada en -nt i no porta accent.'],
+['Agraïm la vostra ___.',['col·laboració','colaboració','col-laboració'],'Ela geminada amb punt volat: l·l.'],
+['Han obert una ___ d\'ajuts.',['línia','linia','línea'],'Acaba en -ia amb la i àtona: és esdrúixola i porta accent.'],
+['No sé ___ ha arribat tard.',['per què','perquè','per que'],'Interrogativa indirecta: per què, separat.'],
+['Ho hem ajornat ___ tothom hi pugui assistir.',['perquè','per què','per a que'],'Finalitat o causa: perquè, junt.'],
+['___ de les dades és a l\'annex.',["L'anàlisi","L'anàlisis","L'analisi"],'En singular, anàlisi (sense s) i esdrúixola. És femení: una anàlisi.'],
+['Viuen al ___ carrer.',['mateix','mateig','matex'],'So de xeix darrere de vocal: -ix.'],
+['Demà publicaran l\'___ del curs.',['avaluació','evaluació','avaluacció'],'En català comença per a: avaluar, avaluació.'],
+['L\'___ és gratuïta.',['assistència','asistència','assistencia'],'Dues esses i accent obert: les esdrúixoles en -ència porten è.'],
+['Ja ___ que has aprovat.',['sé','se','sè'],'Accent diacrític: sé (saber) i se (pronom).']]},
+{id:'dues',two:1,n:'Lèxic: dues de tres',i:'Marca les dues opcions correctes.',q:[
+['Cal ___ la sol·licitud abans de divendres.',['trametre','emplenar','rellenar'],'«Rellenar» és un castellanisme: emplenar, omplir.'],
+['L\'entitat ens ha donat ___.',['suport','ajuda','recolzament'],'En sentit figurat, donem suport. Recolzar és sobretot físic: recolzar-se a la paret.'],
+['Han ___ el problema en dues setmanes.',['resolt','solucionat','solventat'],'«Solventar» és un castellanisme: resoldre, solucionar.'],
+['El curs és gratuït; ___, cal inscriure-s\'hi.',['tanmateix','no obstant això','sense embargo'],'«Sense embargo» és un calc. Altres opcions: això no obstant, amb tot.'],
+['És obligatori ___ els terminis.',['complir','respectar','cumplir'],'En català, complir i compliment, amb o.'],
+['Han instal·lat ___ al vestíbul.',['una bústia','una vitrina','un buzó'],'Les cartes es deixen a la bústia.'],
+['L\'informe és ple ___.',["d'errors","d'errades",'de fallos'],'«Fallo» no és normatiu: error, errada, fallada (d\'una màquina).'],
+['L\'entitat paga ___ cada mes.',['els lloguers','els rebuts','els alquilers'],'Llogar i lloguer.']]},
+{id:'ctx',n:'Lèxic: en context',i:'En quina frase està ben usada l\'expressió?',q:[
+['donar l\'abast',['Amb tantes sol·licituds, no donem l\'abast.','La carretera dona l\'abast a tres pobles.','Ens van donar l\'abast amb un ram de flors.'],'No donar l\'abast: no arribar a fer tota la feina.'],
+['tot seguit',['Primer parlarà l\'alcalde i, tot seguit, la directora.','Tot seguit que plou, no sortirem.','Hi treballa tot seguit des del 2010.'],'Tot seguit: immediatament després.'],
+['esmena',['Han presentat una esmena a l\'article tercer.','Tenim una esmena amb el metge a les cinc.','Va guanyar una esmena de mil euros al concurs.'],'Esmena: correcció o proposta de modificació d\'un text.'],
+['a hores d\'ara',['A hores d\'ara encara no tenim resposta.','La botiga obre a hores d\'ara cada dilluns.','Vindré demà a hores d\'ara en punt.'],'A hores d\'ara: en aquest moment.'],
+['fer cas omís',['Van fer cas omís de l\'advertiment i van entrar.','Van fer cas omís de tot perquè els interessava molt.','Va fer cas omís i va seguir les instruccions al peu de la lletra.'],'Fer cas omís de: no tenir en compte.'],
+['escaure',['Aquest to no escau a un escrit formal.','El got va escaure de la taula.','Hem d\'escaure les despeses de l\'any.'],'Escaure: ser adequat, anar bé.'],
+['en detriment de',['Han prioritzat el preu en detriment de la qualitat.','Ha millorat molt en detriment de la teva ajuda.','Treballen en detriment d\'aconseguir el premi.'],'En detriment de: perjudicant una altra cosa.'],
+['fer palès',['El debat va fer palès el desacord.','Va fer palès el sopar en mitja hora.','Van fer palès fins a l\'estació.'],'Fer palès: mostrar clarament, posar de manifest.']]},
+{id:'verb',n:'Verbs i perífrasis',i:'Tria la forma adequada en registre formal.',q:[
+["Si ___ temps, us acompanyaria.",["tingués","tindria","tenia"],"Condició hipotètica: si + imperfet de subjuntiu, i condicional a l'altra oració. Mai «si tindria»."],
+["Quan ___ la resolució, us avisarem.",["arribi","arribés","arribaria"],"Referit al futur: quan + present de subjuntiu."],
+["La directora ___ estar malalta, perquè no ha vingut.",["deu","deu de","té que"],"La probabilitat s'expressa amb deure + infinitiu, sense de."],
+["Ahir ___ la sol·licitud.",["vaig presentar","he presentat","hagi presentat"],"Ahir demana passat perifràstic. El perfet (he presentat) és per a avui o un període no acabat."],
+["El jutge va ordenar que ___ els documents.",["lliuressin","lliuraven","van lliurar"],"Ordre en passat: imperfet de subjuntiu."],
+["He ___ aquesta decisió tota sola.",["pres","prengut","prendut"],"El participi de prendre és pres."],
+["Volia que el tràmit ___ més senzill.",["fos","seria","era"],"Voler que + subjuntiu. Amb volia, imperfet: fos."],
+["___ un moment, si us plau. (vostè)",["Esperi","Espera","Esperis"],"Imperatiu de vostè: esperi. Espera és de tu."],
+["L'oficina ___ al carrer Major.",["és","està","hi ha"],"La situació d'una cosa en un lloc s'expressa amb ser: és al carrer Major."],
+["No ___ tant! (tu)",["corris","corre","corres"],"L'ordre negativa es fa amb el present de subjuntiu: no corris."]]},
+{id:'conn',n:'Connectors',i:'Tria el connector que dona sentit a la frase.',q:[
+["___ no hi ha pressupost, s'ajorna el projecte.",["Atès que","Degut a que","Encara que"],"Causa formal: atès que, ja que, com que. «Degut a que» no és adequat."],
+["Ha presentat el recurs fora de termini; ___, no s'ha admès.",["per tant","tanmateix","a més"],"Conseqüència: per tant, en conseqüència, per això."],
+["___ plovia, l'acte es va fer.",["Tot i que","Ja que","Per tal que"],"Concessió (un obstacle que no impedeix l'acció): tot i que, encara que, malgrat que."],
+["Enviem el document ___ el pugueu revisar.",["per tal que","ja que","tot i que"],"Finalitat: per tal que, a fi que, perquè + subjuntiu."],
+["El servei és ràpid i, ___, gratuït.",["a més","en canvi","malgrat això"],"Addició: a més, a més a més, així mateix."],
+["La sala gran és plena; la petita, ___, és buida.",["en canvi","és a dir","per tant"],"Contrast: en canvi, per contra."],
+["La sessió és telemàtica, ___, per videotrucada.",["és a dir","malgrat això","a més"],"Aclariment: és a dir, o sigui."],
+["___ als terminis, no hi ha canvis.",["Pel que fa","En quant","Al que fa"],"Per introduir un tema: pel que fa a, quant a, respecte a. «En quant a» és un castellanisme."],
+["Hi podreu assistir ___ us hi inscriviu abans.",["si","malgrat que","a fi que"],"Condició amb indicatiu: si. Amb sempre que caldria subjuntiu: sempre que us hi inscrigueu."],
+["En primer lloc, presentarem les dades; en segon lloc, les propostes, i, ___, obrirem el torn de preguntes.",["finalment","així i tot","sobretot"],"Tancament d'una sèrie: finalment, per acabar, en darrer lloc."]]},
+{id:'punt',n:'Puntuació',i:'Quina opció està ben escrita?',q:[
+["Subjecte i verb",["Les persones inscrites al curs rebran un correu.","Les persones inscrites al curs, rebran un correu.","Les persones, inscrites al curs rebran un correu."],"Entre el subjecte i el verb no hi va coma, encara que el subjecte sigui llarg."],
+["Cridar algú",["Maria, vine un moment.","Maria vine, un moment.","Maria vine un moment."],"El vocatiu se separa amb coma."],
+["Un incís",["La directora, que és de Mataró, obrirà l'acte.","La directora, que és de Mataró obrirà l'acte.","La directora que és de Mataró, obrirà l'acte."],"L'explicació va entre dues comes: s'obre i es tanca."],
+["Una enumeració",["Cal portar el DNI, una foto i el formulari.","Cal portar el DNI, una foto, i el formulari.","Cal portar: el DNI, una foto, i el formulari."],"Davant de la i final no hi va coma en una enumeració simple, ni dos punts entre el verb i el complement."],
+["Un verb que no es repeteix",["La Laia porta l'agenda; en Pau, els comptes.","La Laia porta l'agenda; en Pau els comptes.","La Laia, porta l'agenda, en Pau els comptes."],"La coma marca el verb omès: en Pau (porta) els comptes."],
+["Un connector al mig",["No hi ha places; per tant, obrirem un altre grup.","No hi ha places, per tant obrirem, un altre grup.","No hi ha places per tant, obrirem un altre grup."],"Punt i coma (o punt) abans del connector i coma després."],
+["Una pregunta",["Quan s'acaba el termini?","¿Quan s'acaba el termini?","Quan s'acaba, el termini."],"En català es recomana posar només el signe final."],
+["La salutació d'una carta",["Benvolguda senyora,","Benvolguda senyora:","Benvolguda senyora."],"En català, coma. Els dos punts són propis del castellà."],
+["La data d'una carta",["Mataró, 16 de desembre de 2026","Mataró 16 de desembre, de 2026","Mataró, 16 de Desembre de 2026"],"Coma després de la població i mes en minúscula."],
+["Una condició al davant",["Si teniu dubtes, truqueu-nos.","Si teniu, dubtes truqueu-nos.","Si, teniu dubtes truqueu-nos."],"La subordinada que va al davant se separa amb coma."]]},
+{id:'art',n:'Articles i «lo» neutre',i:'Tria la forma adequada.',q:[
+["___ és arribar a temps.",["El més important","Lo més important","Lo important"],"El «lo» neutre no és normatiu. Alternatives: el més important, allò important, la cosa important."],
+["Explica'm ___ va passar.",["què","lo que","el qué"],"«Lo que» es resol amb què, el que o allò que."],
+["S'han reunit per parlar ___ dels horaris.",["de la qüestió","de lo","del"],"«Lo de» es concreta amb un nom: la qüestió, el tema, l'assumpte."],
+["Estudia a ___.",["la universitat","l'universitat","l'Universitat"],"La no s'apostrofa davant de i o u àtones: la universitat, la inscripció. Amb vocal tònica, sí: l'ungla."],
+["M'interessa ___ de la ciutat.",["la història","l'història","l'historia"],"La i d'història és àtona: la història. Amb i tònica, sí: l'illa."],
+["En aquesta paraula falta ___.",["la essa","l'essa","l'esa"],"La no s'apostrofa davant dels noms de les lletres: la essa, la ela."],
+["Viu a ___.",["l'Hospitalet","el Hospitalet","Hospitalet"],"El topònim porta article, que s'apostrofa davant de h muda."],
+["Aquest tren va ___ Masnou.",["al","a El","a lo"],"L'article dels topònims es contrau: el Masnou, al Masnou, del Masnou."],
+["Ve ___ institut.",["de l'","del","d'el"],"Davant de vocal no hi ha contracció: de l'institut, a l'institut."],
+["Responeu ___.",["al més aviat possible","lo més aviat possible","a lo més aviat possible"],"També: tan aviat com pugueu, com més aviat millor."]]},
+{id:'fras',n:'Frases fetes',i:"Tria l'expressió que encaixa.",q:[
+["Digues-ho ___: no t'agrada.",["sense embuts","de bòlit","a les palpentes"],"Sense embuts: clarament, sense rodejos."],
+["Amb tanta feina, anem ___.",["de bòlit","a peu coix","de franc"],"Anar de bòlit: anar molt atrafegat."],
+["No t'ho creguis, et vol ___.",["prendre el pèl","trencar el gel","fer figa"],"Prendre el pèl: burlar-se d'algú, enganyar-lo en broma."],
+["Ho va decidir ___, sense pensar-s'ho gens.",["a la babalà","fil per randa","de cua d'ull"],"A la babalà: sense reflexionar."],
+["M'ho va explicar ___, amb tots els detalls.",["fil per randa","a la babalà","de cua d'ull"],"Fil per randa: amb tot detall."],
+["Per ___, cadascú es va presentar amb una anècdota.",["trencar el gel","tocar el dos","fer figa"],"Trencar el gel: vèncer la fredor inicial."],
+["És molt tard; hem de ___.",["tocar el dos","trencar el gel","prendre el pèl"],"Tocar el dos: anar-se'n. És col·loquial: no la facis servir en un text formal."],
+["Sempre ___ al cap per aconseguir favors.",["fa la gara-gara","fa figa","toca el dos"],"Fer la gara-gara: afalagar algú per interès."],
+["De tant caminar, les cames em ___.",["fan figa","fan goig","fan cas"],"Fer figa: fallar, perdre la força."],
+["Ens van deixar ___: ningú no va venir a ajudar-nos.",["a l'estacada","a ultrança","a la babalà"],"Deixar a l'estacada: abandonar algú en una dificultat."]]},
+{id:'reg',n:'Registre formal',i:"Tria l'opció més adequada per a un text formal.",q:[
+["Comences una carta a un càrrec que no coneixes.",["Benvolgut senyor,","Hola, què tal?","Estimat senyor:"],"Benvolgut és la fórmula habitual i va seguida de coma. Estimat és per a persones properes."],
+["T'acomiades en un escrit administratiu.",["Atentament,","Petons,","Sense altre particular,"],"Atentament o Cordialment. «Sense altre particular» és una fórmula buida que es desaconsella."],
+["Expliques per què escrius.",["Us escric per sol·licitar informació.","T'escric perquè vull saber una cosa.","Li escric per a que m'informi."],"Tractament de vós o vostè i verb precís. «Per a que» s'escriu perquè."],
+["Mantens el mateix tractament.",["Us agrairem que ens envieu la vostra resposta.","Us agrairem que ens enviï la seva resposta.","Li agrairem que ens envieu la vostra resposta."],"No barregis vós (us, envieu, vostra) i vostè (li, enviï, seva)."],
+["Dius que hi ha un munt de queixes.",["S'han rebut nombroses queixes.","Hi ha queixes a dojo.","Hi ha una pila de queixes."],"A dojo i una pila són expressions col·loquials."],
+["Dius que no hi ha calés.",["No hi ha disponibilitat pressupostària.","No hi ha ni un duro.","Anem curts de pasta."],"En un text formal, lèxic precís i impersonal."],
+["Tanques demanant resposta.",["Quedem a l'espera de la vostra resposta.","Quedem a la espera de la vostra resposta.","Ja ens direu alguna cosa!"],"La e d'espera és a l'inici: l'espera."],
+["Et refereixes a tothom amb una forma breu.",["el personal de l'entitat","els treballadors de l'entitat","la gent de l'entitat"],"Els noms col·lectius inclouen tothom i són formals; gent és massa genèric."],
+["Abreuges «senyora».",["Sra.","Sra","S.ra"],"Les abreviatures porten punt. Els símbols, no: h, km, kg."],
+["Escrius l'hora en una convocatòria.",["a les 18.30 h","a les 18.30 h.","a les sis i mitja passades"],"Hora amb punt i símbol h sense punt final."]]}];
+B.push(
+{id:'vocal',n:'Vocals àtones: a/e, o/u',i:'Tria la forma ben escrita.',q:[
+["El cotxe té una ___.",["avaria","averia","avería"],"Avaria, amb a, i sense accent perquè és plana acabada en vocal."],
+["Aquest jardí és una ___.",["meravella","maravella","meravilla"],"Meravella, amb e: meravellós, meravellar."],
+["Han convocat una ___ de veïns.",["assemblea","assamblea","asemblea"],"Assemblea: ss i dues e."],
+["Ha de renovar el passaport a l'___.",["ambaixada","embaixada","ambeixada"],"Ambaixada i ambaixador, amb a inicial."],
+["Vam visitar el ___ de Poblet.",["monestir","monastir","munestir"],"Monestir, amb o i e. Però l'adjectiu és monàstic."],
+["Per Carnaval necessito una ___.",["disfressa","disfresa","disfrassa"],"Disfressa, amb ss i e: disfressar-se."],
+["Treballa en polítiques de ___.",["joventut","juventut","joventud"],"Ve de jove: joventut. Acaba en t."],
+["Porta les claus a la ___.",["butxaca","botxaca","butxeca"],"Butxaca, amb u i a."],
+["No puc ___ aquest soroll.",["suportar","soportar","sopurtar"],"Suportar i suport, amb u."],
+["No recordo el ___ del llibre.",["títol","títul","titol"],"Títol, amb o i accent: plana acabada en l."]]},
+{id:'accent',n:'Accents i dièresi',i:'Tria la forma ben escrita.',q:[
+["Cal fer un bon ___ de l'espai.",["ús","us","ùs"],"Diacrític: ús (utilització) i us (pronom)."],
+["La Carme té tres ___ petits.",["nets","néts","nèts"],"Des de la reforma del 2016, net (fill del fill) ja no porta accent."],
+["El ___ de la cuina és mullat.",["sòl","sol","sól"],"Diacrític que es manté: sòl (terra) i sol (astre, sense companyia)."],
+["Ha viatjat per tot el ___.",["món","mon","mòn"],"Diacrític que es manté: món."],
+["L'___ local ha millorat.",["economia","economía","econòmia"],"És plana acabada en vocal: i-a són dues síl·labes i no hi ha accent."],
+["Hi participen deu ___.",["països","paisos","paísos"],"La dièresi marca que a-ï no fan diftong: pa-ï-sos."],
+["El meu ___ és metge.",["veí","veï","vei"],"Aguda acabada en vocal: accent. Si hi pot anar accent, no cal dièresi."],
+["La meva ___ és metgessa.",["veïna","veína","veina"],"Plana acabada en vocal: no pot dur accent, i per això porta dièresi."],
+["Cal ___ les despeses.",["reduir","reduïr","redüir"],"L'infinitiu, el gerundi, el futur i el condicional d'aquests verbs no porten dièresi."],
+["És una ___ delicada.",["qüestió","questió","cuestió"],"La u es pronuncia davant de e: qü."]]},
+{id:'nom',n:'Gènere, nombre i adjectius',i:'Tria la forma adequada.',q:[
+["Aquest estiu ha fet ___.",["molta calor","molt calor","molts calors"],"Calor és femení en la llengua estàndard: la calor, molta calor."],
+["Quan senti ___, deixi el missatge.",["el senyal","la senyal","la senyala"],"Senyal és masculí: el senyal."],
+["Encara ha de pagar ___.",["el deute","la deuda","el deuta"],"El deute, masculí."],
+["És ___ molt antic.",["un costum","una costum","una costumbre"],"Costum és masculí: el costum, els costums."],
+["L'entitat ofereix dos ___.",["serveis","serveixos","servicis"],"Servei, serveis."],
+["Tanquem tots els ___.",["dilluns","dillunsos","dillunos"],"Els dies acabats en s no canvien en plural."],
+["Les noies estan molt ___.",["felices","feliços","felicas"],"Feliç té un sol singular, però dos plurals: feliços i felices."],
+["És una pràctica poc ___.",["comuna","comú","comun"],"Comú, comuna, comuns, comunes."],
+["És una dona molt ___.",["valenta","valent","valente"],"Valent, valenta. En canvi, intel·ligent té una sola forma."],
+["És un ___ professional.",["bon","bo","bé"],"Davant del nom, bon; després o sol, bo: un professional bo."]]},
+{id:'verb2',n:'Verbs de la 2a conjugació',i:'Tria la forma correcta.',q:[
+["Jo ___ a Mataró.",["visc","vixo","visco"],"Viure: visc, vius, viu."],
+["No han ___ la proposta.",["entès","entengut","entenut"],"El participi d'entendre és entès, entesa."],
+["Si ___ venir, vindria.",["pogués","podés","podria"],"Imperfet de subjuntiu de poder: pogués."],
+["Vull que em ___ la veritat. (tu)",["diguis","dius","digues"],"Present de subjuntiu: diguis. Digues és l'imperatiu."],
+["Cal que ___ paciència. (tu)",["tinguis","tens","tingues"],"Present de subjuntiu: tinguis. Tingues és l'imperatiu."],
+["Jo no ___ ningú aquí.",["conec","coneixo","conego"],"Conèixer: conec, coneixes, coneix."],
+["Ahir no hi vaig ___ anar.",["poder","poguer","puguer"],"L'infinitiu és poder. «Poguer» no existeix, tot i que se sent molt."],
+["Aquesta nit ha ___.",["plogut","ploït","plouat"],"El participi de ploure és plogut."],
+["Ha ___ deu anys a Girona.",["viscut","vivit","visquit"],"El participi de viure és viscut."],
+["Estan ___ la casa.",["venent","vendent","venguent"],"El gerundi de vendre és venent, sense d."]]},
+{id:'orac',n:'Passiva, impersonal i concordança',i:'Tria la forma adequada en registre formal.',q:[
+["___ molts errors a l'informe.",["S'han detectat","S'ha detectat","Han sigut detectat"],"Passiva pronominal: el verb concorda amb errors."],
+["La gent ___ contenta.",["està","estan","estem"],"Gent és singular: la gent està contenta."],
+["L'acord va ser aprovat ___ ple.",["pel","per el","del"],"L'agent de la passiva va amb per: per + el = pel."],
+["Les sol·licituds ___ per la secretària.",["van ser revisades","va ser revisada","van ser revisat"],"En la passiva, el participi concorda amb el subjecte: sol·licituds, revisades."],
+["A mi ___ els museus.",["m'agraden","m'agrada","agrado"],"El subjecte és els museus: agraden."],
+["___ dos anys que estudio català.",["Fa","Fan","Fa des de"],"Fer és impersonal quan indica temps: sempre en singular."],
+["Tu i jo ___ aviat.",["acabarem","acabareu","acabaran"],"Tu + jo = nosaltres."],
+["___ pisos al centre.",["Es lloguen","Es lloga","Se lloga"],"En registre formal, el verb concorda: es lloguen pisos."],
+["Ni la Marta ni en Joan ___ resposta.",["han rebut","ha rebudes","heu rebut"],"Dos subjectes units per ni: verb en plural."],
+["La taula i l'armari són ___.",["nous","noves","nou"],"Femení i masculí junts: adjectiu en masculí plural."]]},
+{id:'disc',n:'Discurs directe i indirecte',i:"Tria la versió correcta en estil indirecte o la puntuació correcta.",q:[
+["«Vindré demà», va dir.",["Va dir que vindria l'endemà.","Va dir que vindré demà.","Va dir que vingués l'endemà."],"Futur passa a condicional i demà passa a l'endemà."],
+["«Estic cansada», va dir la Júlia.",["La Júlia va dir que estava cansada.","La Júlia va dir que estigués cansada.","La Júlia va dir de que estava cansada."],"Present passa a imperfet. Dir no porta la preposició de."],
+["«Tens temps?», em va preguntar.",["Em va preguntar si tenia temps.","Em va preguntar que si tenia temps.","Em va preguntar si tingués temps."],"Pregunta de sí o no: si, sense que al davant."],
+["«Tanqueu la porta», ens va dir.",["Ens va dir que tanquéssim la porta.","Ens va dir que tancàvem la porta.","Ens va dir que tancaríem la porta."],"L'ordre passa a imperfet de subjuntiu."],
+["«Ahir vaig rebre la carta», va explicar.",["Va explicar que havia rebut la carta el dia abans.","Va explicar que rebria la carta el dia abans.","Va explicar que havia rebut la carta l'endemà."],"El passat passa a plusquamperfet i ahir passa a el dia abans."],
+["«On viu?», li van preguntar.",["Li van preguntar on vivia.","Li van preguntar que on vivia.","Li van preguntar on visqués."],"Es conserva l'interrogatiu, sense que."],
+["«Aquí no hi ha ningú», va dir des de l'oficina.",["Va dir que allà no hi havia ningú.","Va dir que allà no hi hagués ningú.","Va dir que allà no hi haurà ningú."],"Aquí passa a allà i el present, a imperfet."],
+["«No facis soroll», em va demanar.",["Em va demanar que no fes soroll.","Em va demanar que no feia soroll.","Em va demanar que no faria soroll."],"La petició passa a imperfet de subjuntiu: fes."],
+["Una cita textual",["La directora va dir: «Comencem demà».","La directora va dir, «Comencem demà».","La directora va dir: Comencem demà»."],"Dos punts, cometes d'obertura i de tancament, i punt al final."],
+["Un diàleg amb guions",["—Vine —va dir la Marta—. T'espero.","—Vine, va dir la Marta. —T'espero.","—Vine va dir la Marta— T'espero."],"L'acotació va entre guions i el punt es posa després del segon."]]},
+{id:'lloc',n:'Demostratius i lloc',i:'Tria la forma adequada.',q:[
+["___ llibre que tinc a la mà és nou.",["Aquest","Aquell","Aquet"],"A prop de qui parla: aquest. La primera s no sempre es pronuncia, però s'escriu."],
+["___ dies de la infantesa ja no tornaran.",["Aquells","Aquests","Aquets"],"Llunyania en el temps: aquells."],
+["El gat dorm ___ la taula.",["sota","baix","abaix"],"Sota indica posició inferior. Baix és un adjectiu o va en a baix."],
+["Viuen ___, al tercer pis.",["a dalt","sobre de","damunt de"],"A dalt i a baix s'escriuen separats."],
+["L'oficina és ___ la farmàcia.",["davant de","endavant","davant a"],"Davant de alguna cosa; endavant indica moviment."],
+["Espera'm ___, al carrer.",["a fora","fora de","afora"],"A fora, separat. També és correcte fora."],
+["Seu ___.",["al meu costat","al costat de jo","al costat mi"],"Al meu costat, al teu costat, al costat d'ella."],
+["La biblioteca és ___ del parc.",["a prop","aprop","cerca"],"A prop de, en dues paraules."],
+["Gireu ___ la dreta.",["a","en","cap"],"Girar a la dreta. També: cap a la dreta."],
+["Continueu ___ fins a la plaça.",["tot dret","tot recte","tot seguit"],"La forma habitual és tot dret. Tot seguit vol dir immediatament."]]},
+{id:'conf',n:'Mots que es confonen',i:'Tria la paraula precisa.',q:[
+["L'empresa ha ___ la normativa.",["infringit","infligit","infrigit"],"Infringir: no complir una norma. Infligir: causar un càstig o un dany."],
+["Ha fet la prova i ha estat declarada ___.",["apta","acta","abta"],"Apta: capacitada. Acta: document d'una reunió."],
+["L'equip ha ___ tots els objectius.",["assolit","absolt","absort"],"Assolir: aconseguir."],
+["El jutge l'ha ___ de tots els càrrecs.",["absolt","assolit","absort"],"Absoldre: declarar innocent. Absort: molt concentrat."],
+["___ la pena visitar el museu.",["Val","Cal","Fa"],"Valer la pena; caldre vol dir ser necessari."],
+["Van ___ del seu país per buscar feina.",["emigrar","immigrar","inmigrar"],"Emigrar: marxar. Immigrar: arribar a un altre país."],
+["Jutjar algú sense conèixer-lo és un ___.",["prejudici","perjudici","prejuici"],"Prejudici: opinió prèvia. Perjudici: dany."],
+["Té una ___ molt positiva amb tothom.",["actitud","aptitud","altitud"],"Actitud: manera de comportar-se. Aptitud: capacitat."],
+["Parla més alt: no et ___.",["sento","escolto","noto"],"Sentir: percebre amb l'oïda. Escoltar: parar atenció."],
+["El tren és un ___ de transport.",["mitjà","medi","mig"],"Mitjà: instrument per a un fi. Medi: entorn natural o social."]]},
+{id:'refr',n:'Refranys i comparacions',i:"Completa l'expressió.",q:[
+["Qui no vulgui pols, ___.",["que no vagi a l'era","que tanqui la porta","que escombri sovint"],"Si no vols problemes, no t'hi posis."],
+["A poc a poc ___.",["i bona lletra","i mala cara","i bon vent"],"Les coses ben fetes demanen temps."],
+["Qui té cua de palla, ___.",["no s'ha d'acostar al foc","no surt al carrer","no dorm de nit"],"Qui té alguna culpa o punt feble ha d'anar amb compte. En circulen diverses versions."],
+["Més val un té ___.",["que dos et daré","que cent en veig","que tres n'hi ha"],"És millor una cosa segura que una promesa."],
+["Qui dia passa, ___.",["any empeny","feina troba","sopa menja"],"Viure el dia a dia, anar tirant."],
+["De mica en mica ___.",["s'omple la pica","s'acaba la feina","es fa la gana"],"Amb constància s'aconsegueixen les coses."],
+["Tal faràs, ___.",["tal trobaràs","tal diràs","tal aniràs"],"Reps segons com actues."],
+["Està content com ___.",["un gínjol","un ruc","un mussol"],"Content com un gínjol: molt content."],
+["Dorm com ___.",["un tronc","un llamp","una cabra"],"Dormir com un tronc: dormir profundament."],
+["Va passar ràpid com ___.",["un llamp","un tronc","un gínjol"],"Ràpid com un llamp: molt ràpid."]]});
+B.push({id:'mix',n:'Simulacre: 20 preguntes',i:'',get q(){return mix(B.filter(x=>!x.two&&x.id!=='mix').flatMap(x=>x.q.map(y=>[...y,x.i]))).slice(0,20)}});
+const W=[
+{id:'w1',n:'Tasca 1: síntesi',min:60,lo:180,hi:200,t:'Treballes a l\'oficina d\'atenció ciutadana. A partir de les tres fonts, escriu un informe breu per al cap de servei: resumeix la situació i proposa dues mesures. No copiïs frases de les fonts.',s:['Enquesta interna: el 46 % de les persones ateses diu que no sap fer el tràmit en línia sense ajuda. Entre les majors de 65 anys, el percentatge és del 71 %.','Nota d\'una informadora: «Els dimarts i dijous al matí la cua arriba al carrer. Molta gent només ve a demanar una contrasenya.»','Correu d\'una entitat del barri: «Tenim una aula amb deu ordinadors lliure a les tardes i voluntaris disposats a ajudar.»'],x:'Dades i textos inventats per a l\'exercici.'},
+{id:'w2',n:'Tasca 2: article d\'opinió',min:75,lo:240,hi:260,t:'Escriu un article d\'opinió per a una revista local: «S\'han de poder fer presencialment tots els tràmits de l\'administració?». Defensa una tesi, aporta dos arguments i respon a una objecció.',s:[]},
+{id:'w3',n:'Tasca 1: síntesi (2)',min:60,lo:180,hi:200,t:'Col·labores amb una biblioteca. A partir de les tres fonts, escriu un text per al butlletí municipal que expliqui per què es canvia l\'horari i què hi guanya el veïnat. No copiïs frases de les fonts.',s:['Registre de visites: entre les 9 i les 11 h hi entren 14 persones al dia de mitjana; entre les 19 i les 21 h, 96.','Missatge a la bústia de suggeriments: «Surto de treballar a les set i només tinc una hora per estudiar. Necessitem que tanqueu més tard.»','Nota de la direcció: «Amb el mateix personal, podem obrir a les 11 h i tancar a les 22 h. Els grups escolars conservaran les visites al matí amb cita prèvia.»'],x:'Dades i textos inventats per a l\'exercici.'},
+{id:'w4',n:'Tasca 2: article d\'opinió (2)',min:75,lo:240,hi:260,t:'Escriu un article d\'opinió per a un diari digital: «La intel·ligència artificial ens fa escriure pitjor?». Defensa una tesi, aporta dos arguments amb exemples i respon a una objecció.',s:[]},
+{id:'w5',n:'Pràctica: descripció',min:40,lo:180,hi:200,t:'Descriu l\'habitatge on t\'agradaria viure: on és, com està distribuït, quins mobles i colors té i què s\'hi veu des de la finestra. Fes servir expressions de lloc i com a mínim dues comparacions.',s:[]},
+{id:'w6',n:'Pràctica: narració',min:40,lo:180,hi:200,t:'Escriu una entrada de blog sobre una persona que t\'ha ajudat en un moment important. Narra-ho en passat i inclou-hi una frase en estil directe i una altra en estil indirecte.',s:[]}];
+const O=[
+['L\'ajuntament té diners per a un sol projecte. Quin triaries i per què?','Una biblioteca oberta fins a mitjanit','Un parc amb horts per al veïnat'],
+['L\'empresa vol millorar el benestar de l\'equip. Quina mesura defensaries?','Teletreball tres dies la setmana','Jornada de quatre dies, sempre presencial'],
+['L\'escola vol reduir les pantalles. Quina opció et sembla millor?','Prohibir els mòbils a tot el centre','Ensenyar a fer-ne un ús responsable a classe'],
+['El barri celebra els 50 anys. Quina proposta defensaries?','Una gran festa amb concert a la plaça','Una exposició amb fotos i records del veïnat'],
+['L\'ajuntament vol reduir el trànsit al centre. Quina mesura triaries?','Tancar el centre als cotxes els caps de setmana','Fer gratuït l\'autobús urbà'],
+['Una entitat vol ajudar persones nouvingudes. Per on començaries?','Parelles lingüístiques per practicar català','Acompanyament en els tràmits'],
+['Discurs en un acte públic','Obres una jornada de portes obertes d\'una entitat. Saluda el públic, agraeix l\'assistència, presenta el programa i dona pas a la primera ponent.','Prepara-ho en 10 minuts amb un guió de paraules clau, sense escriure frases senceres.'],
+['Lectura en veu alta','«Quan vam obrir la porta del local, l\'olor de pintura fresca encara omplia l\'aire. Els veïns, que havien esperat més de deu anys, entraven a poc a poc, com si tinguessin por de despertar algú. Una dona gran es va aturar davant la finestra, va somriure i va dir que, per fi, el barri tornava a tenir casa.»','Llegeix-ho dues vegades i grava la segona. Fixa\'t en les vocals neutres, les esses sonores i les pauses.']];
+const $=s=>document.querySelector(s),K='c1-cat-v1';let S={best:{},txt:{},tab:'pron'};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let b,list,k,miss,timers={};
+const copy=async(t,el)=>{try{await navigator.clipboard.writeText(t);el.textContent='Copiat'}catch(e){el.textContent='No s\'ha pogut copiar'}};
+const G=[['Examen',['mix']],['Gramàtica',['pron','morf','verb','verb2','nom','orac','art','lloc']],['Ortografia i text',['orto','vocal','accent','punt','disc','conn','reg']],['Lèxic',['dues','ctx','conf','fras','refr']],['Producció',['write','oral']]];
+function nav(){const N=id=>{const x=B.find(y=>y.id===id);return x?x.n+(S.best[id]!=null?` (${S.best[id]}/${x.q.length})`:''):id==='write'?'Escriptura':'Expressió oral'};
+ $('#nav').innerHTML=`<label for="pick">Bloc</label><select id="pick">${G.map(g=>`<optgroup label="${g[0]}">${g[1].map(i=>`<option value="${i}"${S.tab===i?' selected':''}>${N(i)}</option>`).join('')}</optgroup>`).join('')}</select>`;
+ $('#pick').onchange=e=>open(e.target.value)}
+function open(t){if(!B.some(x=>x.id===t)&&t!=='write'&&t!=='oral')t='pron';S.tab=t;save();nav();b=B.find(x=>x.id===t);
+ $('#quiz').hidden=!b;$('#write').hidden=t!=='write';$('#oral').hidden=t!=='oral';if(b)start(b.q,true)}
+let full;
+function start(q,f){list=mix(q);k=0;miss=[];full=f;show()}
+function show(){const [q,o,why]=list[k],good=b.two?o.slice(0,2):[o[0]],ops=mix(o);let sel=[];
+ $('#quiz').innerHTML=`<div class="top"><h2>${b.n}</h2><span>${k+1} de ${list.length}</span></div><div class="bar"><i style="width:${k/list.length*100}%"></i></div><p>${list[k][3]||b.i}</p><p class="q">${q.replace('___','<span aria-label="buit">_____</span>')}</p><div class="ops">${ops.map((x,i)=>`<button data-i="${i}">${x}</button>`).join('')}</div><div id="fb"></div>`;
+ const bs=[...document.querySelectorAll('.ops button')];
+ bs.forEach((e,i)=>e.onclick=()=>{if(sel.includes(i)){sel=sel.filter(x=>x!==i);e.classList.remove('sel');return}
+  sel.push(i);e.classList.add('sel');if(sel.length<good.length)return;
+  const ok=sel.every(x=>good.includes(ops[x]));if(!ok)miss.push(list[k]);
+  bs.forEach((y,j)=>{y.disabled=true;if(good.includes(ops[j]))y.classList.add('ok');else if(sel.includes(j))y.classList.add('ko')});
+  $('#fb').innerHTML=`<p class="why"><b>${ok?'Correcte.':'No és correcte.'}</b> ${why}</p><button class="go" id="next">${k+1<list.length?'Següent':'Veure el resultat'}</button>`;
+  $('#next').onclick=()=>{k++;k<list.length?show():end()};$('#next').focus()})}
+function end(){const r=list.length-miss.length;if(full){S.best[b.id]=Math.max(S.best[b.id]||0,r);save();nav()}
+ $('#quiz').innerHTML=`<h2>${b.n}</h2><p class="big">${r} de ${list.length}</p><p>${miss.length?'Repassa els errors:':'Tot correcte. Prova un altre bloc.'}</p>${miss.map(([q,o,w])=>`<div class="miss"><b>${q}</b><br>${b.two?o.slice(0,2).join(' / '):o[0]}. ${w}</div>`).join('')}<div class="row">${miss.length?'<button class="go" id="again">Repeteix els errors</button><button id="cp">Copia els errors</button>':''}<button id="all">Torna a començar</button></div>`;
+ const m=miss;if(m.length){$('#again').onclick=()=>start(m,false);$('#cp').onclick=e=>copy(`He fet el bloc «${b.n}» (C1): ${r} de ${list.length}. He fallat:\n`+m.map(x=>'- '+x[0]+' → '+(b.two?x[1].slice(0,2).join(' / '):x[1][0])).join('\n')+'\nExplica-m\'ho i fes-me cinc exercicis semblants.',e.target)}
+ $('#all').onclick=()=>start(b.q,true)}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const clock=(id,min)=>`<span class="clock" id="c-${id}">${fmt(min*60)}</span><button id="g-${id}" data-c="${id}" data-m="${min}">Inicia el temps</button>`;
+document.addEventListener('click',e=>{const d=e.target.closest('button');if(!d)return;
+ if(d.dataset.c){const id=d.dataset.c,t=timers[id];if(t){clearInterval(t);timers[id]=0;$('#c-'+id).textContent=fmt(d.dataset.m*60);d.textContent='Inicia el temps';return}
+  const z=Date.now()+d.dataset.m*60000;d.textContent='Atura i reinicia';timers[id]=setInterval(()=>{const s=Math.max(0,Math.round((z-Date.now())/1000));$('#c-'+id).textContent=s?fmt(s):'Temps!';if(!s)clearInterval(timers[id])},500)}});
+$('#write').innerHTML=W.map(w=>`<section class="task"><h2>${w.n}</h2><p>${w.t}</p>${w.s.length?`<div class="src">${w.s.map(x=>`<p>${x}</p>`).join('')}</div><small>${w.x}</small>`:''}<div class="meta">${clock(w.id,w.min)}</div><textarea id="${w.id}" spellcheck="false" autocorrect="off" autocapitalize="off" lang="ca" aria-label="${w.n}" placeholder="Escriu aquí, sense corrector"></textarea><div class="meta"><b id="n-${w.id}"></b><button class="go" id="k-${w.id}">Copia per corregir</button></div></section>`).join('');
+W.forEach(w=>{const a=$('#'+w.id),n=()=>{const c=(a.value.trim().match(/\S+/g)||[]).length;$('#n-'+w.id).textContent=`${c} paraules (objectiu: ${w.lo}-${w.hi})`};a.value=S.txt[w.id]||'';n();
+ a.oninput=()=>{S.txt[w.id]=a.value;save();n()};$('#k-'+w.id).onclick=e=>copy(`Corregeix aquest text com un examinador del C1 de català. Explica'm cada error i puntua'l.\n\n${w.n}. ${w.t}${w.s.length?'\n\nFonts:\n- '+w.s.join('\n- '):''}\n\nEl meu text:\n${a.value}`,e.target)});
+$('#oral').innerHTML='<p style="margin-bottom:20px">En els temes amb dues opcions, tria\'n una i defensa-la de 3 a 4 minuts sense preparar-te. Al final hi ha un discurs i una lectura. Grava\'t amb el mòbil i escolta\'t després.</p>'+O.map((o,i)=>`<section class="task"><h2>${o[0]}</h2><div class="src"><p>${o[1]}</p><p>${o[2]}</p></div><div class="meta">${clock('o'+i,4)}</div></section>`).join('');
+open(S.tab);
+}</script></body></html>
